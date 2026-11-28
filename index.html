@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NEXBIRR MINI APP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-main: #080d14;
+            --card-bg: #111824;
+            --card-bg-2: #162030;
+            --border-color: #1f2d42;
+            --text-main: #f8fafc;
+            --text-muted: #8b9bb4;
+            --cyan: #38bdf8;
+            --purple: #818cf8;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --danger: #ef4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 88px;
+            overflow-x: hidden;
+        }
+
+        #toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-25px);
+            background: #172336;
+            border: 1px solid var(--cyan);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            max-width: 90%;
+            text-align: center;
+        }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
+
+        /* TOP HEADER */
+        .app-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .brand-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        .admin-trigger-btn {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #090d16;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* STEP 1: JOIN GATE SCREEN */
+        #join-gate-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px;
+        }
+        .gate-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #22d3ee, #818cf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: #06101d;
+            margin-bottom: 12px;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+        }
+        .step-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--cyan);
+            margin-bottom: 6px;
+        }
+        .gate-title { font-size: 1.45rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
+        .gate-sub { font-size: 0.82rem; color: var(--text-muted); text-align: center; max-width: 330px; margin-bottom: 16px; line-height: 1.45; }
+
+        .gate-box {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #1c2738;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+        .ch-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 8px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
+        .ch-item.joined { background: rgba(16, 185, 129, 0.08); }
+        .ch-left { display: flex; align-items: center; gap: 10px; }
+        .ch-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--cyan);
+            flex-shrink: 0;
+        }
+        .ch-name { font-size: 0.85rem; font-weight: 700; }
+        .ch-handle { font-size: 0.72rem; color: var(--text-muted); }
+        .join-pill-btn {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #07101d;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .check-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #05130d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 900;
+        }
+        .gate-bottom-cta {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(90deg, #38bdf8, #67e8f9);
+            color: #06101d;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* MAIN APP TABS */
+        .tab-view { display: none; }
+        .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* GRADIENT BALANCE CARD */
+        .hero-card {
+            background: linear-gradient(135deg, #56ccf2 0%, #6c8ef5 50%, #9b6ef3 100%);
+            border-radius: 20px;
+            padding: 18px;
+            color: #07111e;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 28px rgba(86, 204, 242, 0.2);
+        }
+        .hero-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .hero-logo-sq {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #fff;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.85rem;
+        }
+        .hero-bal-label { font-size: 0.78rem; font-weight: 700; opacity: 0.85; }
+        .hero-bal-amount { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin: 2px 0 12px; }
+        .hero-bal-amount span { font-size: 1rem; font-weight: 800; }
+        .hero-bar-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(7, 17, 30, 0.2);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .hero-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #07111e;
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+        .hero-sub-txt { font-size: 0.78rem; font-weight: 700; opacity: 0.9; }
+
+        /* STANDARD DARK CARD */
+        .dark-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .level-row { display: flex; align-items: center; gap: 12px; }
+        .icon-sq {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #162234;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .level-info { flex: 1; }
+        .level-info small { color: var(--text-muted); font-size: 0.74rem; display: block; }
+        .level-info b { font-size: 1.05rem; font-weight: 800; }
+        .mini-prog {
+            width: 100%;
+            height: 5px;
+            background: #1d2a3e;
+            border-radius: 99px;
+            margin: 7px 0 5px;
+            overflow: hidden;
+        }
+        .mini-prog-fill { height: 100%; background: var(--green); width: 0%; }
+
+        .split-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .split-col { display: flex; align-items: center; gap: 10px; }
+        .split-col:first-child { border-right: 1px solid var(--border-color); padding-right: 10px; }
+        .split-col:last-child { padding-left: 12px; }
+        .split-col b { font-size: 1.05rem; display: block; }
+        .split-col small { font-size: 0.72rem; color: var(--text-muted); }
+
+        .invite-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .arrow-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #07111e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .quick-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .quick-tile {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .quick-tile-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #56ccf2, #818cf8);
+            color: #07111e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin: 0 auto 8px;
+        }
+        .quick-tile span { font-size: 0.8rem; font-weight: 700; }
+
+        /* TASKS TAB */
+        .page-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+        .task-summary-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        .ring-badge {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 3px solid #24344d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .task-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .task-list-item:last-child { border-bottom: none; }
+        .reward-pill {
+            background: linear-gradient(135deg, #56ccf2, #818cf8);
+            color: #07111e;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .reward-pill.done { background: #1e293b; color: var(--green); }
+
+        /* INVITE TAB */
+        .invite-hero {
+            background: linear-gradient(135deg, #56ccf2 0%, #6c8ef5 50%, #9b6ef3 100%);
+            border-radius: 20px;
+            padding: 20px 16px;
+            text-align: center;
+            color: #07111e;
+            margin-bottom: 14px;
+        }
+        .handshake-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(7, 17, 30, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 10px;
+        }
+        .link-copy-row {
+            background: rgba(7, 17, 30, 0.14);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .link-copy-row code {
+            font-size: 0.76rem;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .copy-sq-btn {
+            background: #0b1320;
+            color: var(--cyan);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .share-dark-btn {
+            width: 100%;
+            background: #0b1320;
+            color: var(--cyan);
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .how-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        /* WALLET TAB */
+        .chk-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 0;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        .chk-row.ok { color: var(--green); font-weight: 700; }
+
+        /* TOP LEADERBOARD */
+        .podium-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            align-items: end;
+            gap: 8px;
+            margin: 16px 0;
+            text-align: center;
+        }
+        .podium-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        .podium-block {
+            background: linear-gradient(180deg, #56ccf2, #818cf8);
+            color: #07111e;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 6px;
+        }
+        .rank-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 4px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.84rem;
+        }
+
+        /* INPUTS & BUTTONS */
+        .input-box {
+            width: 100%;
+            background: #080d14;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 11px 12px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.84rem;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            color: #07111e;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #0a1019;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px 10px;
+            z-index: 300;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .nav-btn.active {
+            color: var(--cyan);
+            background: rgba(56, 189, 248, 0.12);
+            font-weight: 800;
+        }
+
+        /* ADMIN PANEL OVERLAY */
+        #admin-overlay {
+            position: fixed;
+            inset: 0;
+            background: #060a10;
+            z-index: 800;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 14px;
+        }
+        .adm-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="toast"></div>
+
+    <div class="wrap">
+        <div class="app-top-bar">
+            <div class="brand-pill">
+                <span>👑</span>
+                <span id="app-brand-name">NEXBIRR MINI APP 🚀</span>
+            </div>
+            <button class="admin-trigger-btn" id="btn-open-admin" onclick="openAdmin()">
+                <i class="fas fa-shield-alt"></i> Admin Panel
+            </button>
+        </div>
+
+        <!-- STEP 1: JOIN CHANNELS GATE -->
+        <div id="join-gate-screen">
+            <div class="gate-logo">NexB</div>
+            <div class="step-badge">STEP 1 OF 2</div>
+            <h1 class="gate-title">Join to unlock your rewards</h1>
+            <p class="gate-sub">Join the channels below, then come back here. We check automatically.</p>
+
+            <div class="gate-box">
+                <div class="progress-header">
+                    <span id="gate-count-txt">0 of 6 joined</span>
+                    <span id="gate-pct-txt" style="color:var(--cyan);">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="gate-prog-fill"></div>
+                </div>
+                <div id="gate-channels-list"></div>
+            </div>
+
+            <button class="gate-bottom-cta" id="gate-next-btn" onclick="handleGateBottomBtn()">
+                Join next channel
+            </button>
+        </div>
+
+        <!-- MAIN APP CONTENT -->
+        <div id="main-app-content">
+            <!-- 1. HOME TAB -->
+            <section id="view-home" class="tab-view active">
+                <div class="hero-card">
+                    <div class="hero-header">
+                        <div class="hero-logo-sq">NexB</div>
+                        <div>
+                            <b style="font-size:0.92rem;">👑 NEXBIRR MINI APP 🚀</b>
+                            <div style="font-size:0.72rem; opacity:0.85;" id="home-user-tag">@Niro_X12</div>
+                        </div>
+                    </div>
+                    <div class="hero-bal-label">Balance</div>
+                    <div class="hero-bal-amount"><span id="home-bal-num" style="font-size:2.3rem;">0</span> <span>ETB</span></div>
+                    <div class="hero-bar-track">
+                        <div class="hero-bar-fill" id="home-wd-bar"></div>
+                    </div>
+                    <div class="hero-sub-txt" id="home-wd-left">50 ETB more until you can withdraw</div>
+                </div>
+
+                <div class="dark-card">
+                    <div class="level-row">
+                        <div class="icon-sq">🌱</div>
+                        <div class="level-info">
+                            <small>Level</small>
+                            <b id="home-level-name">Starter</b>
+                            <div class="mini-prog">
+                                <div class="mini-prog-fill" id="home-level-bar"></div>
+                            </div>
+                            <small id="home-level-next">3 more invites to Bronze</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-card">
+                    <div class="split-col">
+                        <div class="icon-sq" style="color:var(--cyan);"><i class="fas fa-users"></i></div>
+                        <div>
+                            <b id="home-ref-count">0</b>
+                            <small>Referrals</small>
+                        </div>
+                    </div>
+                    <div class="split-col">
+                        <div class="icon-sq" style="color:var(--green);"><i class="fas fa-coins"></i></div>
+                        <div>
+                            <b><span id="home-per-ref">5</span> ETB</b>
+                            <small>Per referral</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="invite-banner-card" onclick="switchTab('invite')">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div class="icon-sq">🎁</div>
+                        <div>
+                            <b style="font-size:0.92rem;">Invite friends</b>
+                            <small style="display:block; color:var(--text-muted); font-size:0.76rem;">
+                                Earn <span id="banner-per-ref">5</span> ETB for every friend who joins
+                            </small>
+                        </div>
+                    </div>
+                    <div class="arrow-circle"><i class="fas fa-chevron-right"></i></div>
+                </div>
+
+                <div class="quick-grid-3">
+                    <div class="quick-tile" onclick="switchTab('invite')">
+                        <div class="quick-tile-icon"><i class="fas fa-user-plus"></i></div>
+                        <span>Invite</span>
+                    </div>
+                    <div class="quick-tile" onclick="switchTab('tasks')">
+                        <div class="quick-tile-icon"><i class="fas fa-list-check"></i></div>
+                        <span>Tasks</span>
+                    </div>
+                    <div class="quick-tile" onclick="switchTab('wallet')">
+                        <div class="quick-tile-icon"><i class="fas fa-wallet"></i></div>
+                        <span>Withdraw</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TASKS TAB -->
+            <section id="view-tasks" class="tab-view">
+                <h2 class="page-title">Earn more</h2>
+                <div class="task-summary-card">
+                    <div class="ring-badge" id="tasks-ring-txt">0/2</div>
+                    <div>
+                        <small style="color:var(--text-muted); font-size:0.74rem;">Left to earn</small>
+                        <div style="font-size:1.35rem; font-weight:900;" id="tasks-left-etb">3 ETB</div>
+                        <small style="color:var(--text-muted); font-size:0.74rem;" id="tasks-done-sub">0 of 2 done</small>
+                    </div>
+                </div>
+
+                <div class="dark-card" id="tasks-container"></div>
+            </section>
+
+            <!-- 3. INVITE TAB -->
+            <section id="view-invite" class="tab-view">
+                <div class="invite-hero">
+                    <div class="handshake-box">🤝</div>
+                    <div style="font-weight:800; font-size:1.05rem;">Invite friends</div>
+                    <div style="font-size:2.1rem; font-weight:900; margin:4px 0;">+<span id="inv-hero-rate">5</span> <span style="font-size:1rem;">ETB per friend</span></div>
+
+                    <div class="link-copy-row">
+                        <code id="user-ref-link">https://t.me/Vexo_1mining_Bot?start=8797798511</code>
+                        <button class="copy-sq-btn" onclick="copyRefLink()"><i class="fas fa-copy"></i></button>
+                    </div>
+
+                    <button class="share-dark-btn" onclick="shareRefLink()">
+                        <i class="fas fa-share-nodes"></i> Share
+                    </button>
+                    <div style="font-size:0.78rem; font-weight:700; cursor:pointer;" onclick="shareRefLink()">
+                        <i class="fas fa-camera"></i> Share to story
+                    </div>
+                </div>
+
+                <b style="font-size:0.9rem; display:block; margin-bottom:8px;">How it works</b>
+                <div class="how-grid">
+                    <div class="how-card">
+                        <div class="icon-sq" style="margin:0 auto 6px; width:36px; height:36px; font-size:0.95rem; color:var(--cyan);"><i class="fas fa-share-alt"></i></div>
+                        Share your link
+                    </div>
+                    <div class="how-card">
+                        <div class="icon-sq" style="margin:0 auto 6px; width:36px; height:36px; font-size:0.95rem; color:var(--cyan);"><i class="fas fa-user-plus"></i></div>
+                        Friends start the bot
+                    </div>
+                    <div class="how-card">
+                        <div class="icon-sq" style="margin:0 auto 6px; width:36px; height:36px; font-size:0.95rem; color:var(--green);"><i class="fas fa-coins"></i></div>
+                        You earn for each one
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <b style="font-size:0.9rem;">Your referrals</b>
+                    <span id="inv-badge-cnt" style="background:#162336; color:var(--cyan); padding:2px 9px; border-radius:99px; font-size:0.74rem; font-weight:800;">0</span>
+                </div>
+                <div class="dark-card" id="inv-list-box"></div>
+            </section>
+
+            <!-- 4. WALLET TAB -->
+            <section id="view-wallet" class="tab-view">
+                <h2 class="page-title">Wallet</h2>
+                <div class="hero-card">
+                    <div class="hero-bal-label">Balance</div>
+                    <div class="hero-bal-amount"><span id="wal-bal-num" style="font-size:2.3rem;">0</span> <span>ETB</span></div>
+                    <div class="hero-bar-track">
+                        <div class="hero-bar-fill" id="wal-wd-bar"></div>
+                    </div>
+                    <div class="hero-sub-txt" id="wal-wd-left">50 ETB more until you can withdraw</div>
+                </div>
+
+                <b style="font-size:0.92rem; display:block; margin-bottom:8px;">Withdraw</b>
+                <div class="dark-card">
+                    <b style="font-size:0.84rem; display:block; margin-bottom:6px;">Finish these first:</b>
+                    <div class="chk-row" id="chk-official">
+                        <span><i class="far fa-circle"></i> Official Channel</span>
+                        <small>Required</small>
+                    </div>
+                    <div class="chk-row" id="chk-payment">
+                        <span><i class="far fa-circle"></i> Payment Channel</span>
+                        <small>Required</small>
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <select id="wd-method" class="input-box">
+                            <option value="Telebirr">Telebirr (ETB)</option>
+                            <option value="CBE">CBE Bank (ETB)</option>
+                        </select>
+                        <input type="text" id="wd-account" class="input-box" placeholder="Enter Telebirr Phone (09...) or CBE Account">
+                        <input type="number" id="wd-amount" class="input-box" placeholder="Amount in ETB (Min 50 ETB)">
+                        <button class="primary-btn" onclick="submitWithdraw()">Withdraw ETB</button>
+                    </div>
+                </div>
+
+                <b style="font-size:0.92rem; display:block; margin-bottom:8px;">History</b>
+                <div class="dark-card" id="wd-history-box">
+                    <div style="text-align:center; color:var(--text-muted); font-size:0.82rem; padding:10px 0;">No withdrawals yet.</div>
+                </div>
+            </section>
+
+            <!-- 5. TOP TAB -->
+            <section id="view-top" class="tab-view">
+                <h2 class="page-title">Top inviters</h2>
+                <div class="podium-wrap">
+                    <div>
+                        <div class="podium-avatar" style="background:#3b82f6;">B</div>
+                        <div style="font-size:0.78rem; font-weight:700;">Bäîñt</div>
+                        <div style="font-size:0.75rem; color:var(--cyan); font-weight:800;">21</div>
+                        <div class="podium-block" style="height:64px;">2</div>
+                    </div>
+                    <div>
+                        <div class="podium-avatar" style="background:#9333ea; width:60px; height:60px; border:2px solid var(--gold);">B</div>
+                        <div style="font-size:0.82rem; font-weight:800;">Bini tech 👑</div>
+                        <div style="font-size:0.8rem; color:var(--gold); font-weight:900;">27</div>
+                        <div class="podium-block" style="height:86px;">1</div>
+                    </div>
+                    <div>
+                        <div class="podium-avatar" style="background:#6366f1;">M</div>
+                        <div style="font-size:0.78rem; font-weight:700;">Minte</div>
+                        <div style="font-size:0.75rem; color:var(--cyan); font-weight:800;">14</div>
+                        <div class="podium-block" style="height:50px;">3</div>
+                    </div>
+                </div>
+
+                <div class="dark-card" id="leaderboard-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+            <i class="fas fa-home"></i><span>Home</span>
+        </button>
+        <button class="nav-btn" id="nav-tasks" onclick="switchTab('tasks')">
+            <i class="fas fa-list-check"></i><span>Tasks</span>
+        </button>
+        <button class="nav-btn" id="nav-invite" onclick="switchTab('invite')">
+            <i class="fas fa-user-plus"></i><span>Invite</span>
+        </button>
+        <button class="nav-btn" id="nav-wallet" onclick="switchTab('wallet')">
+            <i class="fas fa-wallet"></i><span>Wallet</span>
+        </button>
+        <button class="nav-btn" id="nav-top" onclick="switchTab('top')">
+            <i class="fas fa-trophy"></i><span>Top</span>
+        </button>
+    </nav>
+
+    <!-- ADMIN PANEL OVERLAY -->
+    <div id="admin-overlay">
+        <div class="adm-bar">
+            <div>
+                <b style="color:var(--gold); font-size:0.95rem;"><i class="fas fa-shield-alt"></i> NEXBIRR ADMIN PANEL</b>
+                <div id="adm-stats-line" style="font-size:0.72rem; color:var(--cyan);"></div>
+            </div>
+            <button onclick="closeAdmin()" style="background:var(--danger); color:#fff; border:none; padding:7px 12px; border-radius:9px; font-weight:800; cursor:pointer;">Close</button>
+        </div>
+
+        <div class="dark-card">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">⚙️ Economy & Withdraw Settings</b>
+            <label style="font-size:0.74rem; color:var(--text-muted);">Per Referral Reward (ETB)</label>
+            <input type="number" step="0.5" id="adm-per-ref" class="input-box" placeholder="5">
+            <label style="font-size:0.74rem; color:var(--text-muted);">Minimum Withdraw (ETB)</label>
+            <input type="number" step="1" id="adm-min-wd" class="input-box" placeholder="50">
+            <button class="primary-btn" onclick="adminSaveSettings()">Save Settings</button>
+        </div>
+
+        <div class="dark-card">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">📢 Manage Required Join Channels</b>
+            <input type="text" id="adm-ch-name" class="input-box" placeholder="Channel Title (e.g. Official Channel)">
+            <input type="text" id="adm-ch-handle" class="input-box" placeholder="@ChannelUsername">
+            <button class="primary-btn" onclick="adminAddChannel()">+ Add Channel</button>
+            <div id="adm-channels-manage" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="dark-card">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">✅ Manage Earn Tasks (+ETB)</b>
+            <input type="text" id="adm-task-title" class="input-box" placeholder="Task Title (e.g. Join Payment Channel)">
+            <input type="text" id="adm-task-url" class="input-box" placeholder="https://t.me/...">
+            <input type="number" step="0.5" id="adm-task-reward" class="input-box" placeholder="Reward ETB (e.g. 1.5)">
+            <button class="primary-btn" onclick="adminAddTask()">+ Add Task</button>
+            <div id="adm-tasks-manage" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="dark-card">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">💰 Add User Balance (ETB)</b>
+            <input type="text" id="adm-target-uid" class="input-box" placeholder="User Telegram ID">
+            <input type="number" step="0.5" id="adm-add-etb" class="input-box" placeholder="Amount ETB to Add">
+            <button class="primary-btn" onclick="adminCreditUser()">Add ETB to User</button>
+        </div>
+
+        <div class="dark-card">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">💸 Recent Withdraw Requests</b>
+            <div id="adm-wd-logs" style="font-size:0.78rem; color:var(--text-muted);">No requests yet.</div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_ID = "8797798511";
+        const BOT_USERNAME = "Vexo_1mining_Bot";
+        const BOT_TOKEN = "9298663200:AAE7mp2mlZPxxXtqt9SBIoYtKzPXB2F-0SE";
+        const PROOF_CHANNEL = "@proof_vexo";
+
+        let tg = window.Telegram ? window.Telegram.WebApp : null;
+        if (tg) {
+            try { tg.expand(); tg.ready(); } catch (e) {}
+        }
+
+        let uid = "8797798511";
+        let userFirstName = "Niro";
+        let userUsername = "@Niro_X12";
+
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            const u = tg.initDataUnsafe.user;
+            uid = String(u.id);
+            userFirstName = u.first_name || "User";
+            userUsername = u.username ? "@" + u.username : userFirstName;
+        }
+
+        let appConfig = JSON.parse(localStorage.getItem("nexbirr_config_v1") || "null") || {
+            perRefEtb: 5,
+            minWithdrawEtb: 50,
+            gateChannels: [
+                { id: "c1", name: "BINI TECH online ⚡", handle: "@Human_tech", url: "https://t.me/Human_tech" },
+                { id: "c2", name: "Official Channel", handle: "@Crypto_Topup_F", url: "https://t.me/Crypto_Topup_F" },
+                { id: "c3", name: "Birr Lab Tech", handle: "@Birr_lab_Tech", url: "https://t.me/Birr_lab_Tech" },
+                { id: "c4", name: "NeXBirr Payment", handle: "@proof_vexo", url: "https://t.me/proof_vexo" }
+            ],
+            tasks: [
+                { id: "tk_official", title: "Official Channel", sub: "Telegram", url: "https://t.me/Crypto_Topup_F", reward: 1.5 },
+                { id: "tk_payment", title: "Payment Channel", sub: "Telegram", url: "https://t.me/proof_vexo", reward: 1.5 }
+            ]
+        };
+
+        let userState = {
+            balanceEtb: parseFloat(localStorage.getItem("nb_bal_" + uid) || "0"),
+            joinedGateIds: JSON.parse(localStorage.getItem("nb_gate_" + uid) || "[]"),
+            doneTaskIds: JSON.parse(localStorage.getItem("nb_tasks_" + uid) || "[]"),
+            referrals: JSON.parse(localStorage.getItem("nb_refs_" + uid) || "[]"),
+            withdrawals: JSON.parse(localStorage.getItem("nb_wds_" + uid) || "[]")
+        };
+
+        function saveConfig() {
+            localStorage.setItem("nexbirr_config_v1", JSON.stringify(appConfig));
+        }
+
+        function saveUser() {
+            localStorage.setItem("nb_bal_" + uid, String(userState.balanceEtb));
+            localStorage.setItem("nb_gate_" + uid, JSON.stringify(userState.joinedGateIds));
+            localStorage.setItem("nb_tasks_" + uid, JSON.stringify(userState.doneTaskIds));
+            localStorage.setItem("nb_refs_" + uid, JSON.stringify(userState.referrals));
+            localStorage.setItem("nb_wds_" + uid, JSON.stringify(userState.withdrawals));
+            renderAll();
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.innerText = msg;
+            el.classList.add("show");
+            setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        function checkReferralParam() {
+            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+                const sp = String(tg.initDataUnsafe.start_param).replace("ref_", "");
+                if (sp && sp !== uid && !localStorage.getItem("nb_ref_done_" + uid)) {
+                    localStorage.setItem("nb_ref_done_" + uid, "1");
+                    const invBal = parseFloat(localStorage.getItem("nb_bal_" + sp) || "0");
+                    localStorage.setItem("nb_bal_" + sp, String(invBal + appConfig.perRefEtb));
+                    const invRefs = JSON.parse(localStorage.getItem("nb_refs_" + sp) || "[]");
+                    invRefs.unshift({
+                        name: userFirstName,
+                        date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+                    });
+                    localStorage.setItem("nb_refs_" + sp, JSON.stringify(invRefs));
+                }
+            }
+        }
+
+        function renderGate() {
+            const total = appConfig.gateChannels.length;
+            const joinedCount = appConfig.gateChannels.filter(c => userState.joinedGateIds.includes(c.id)).length;
+            const isAdmin = String(uid) === ADMIN_ID;
+
+            if (total === 0 || joinedCount >= total || isAdmin) {
+                document.getElementById("join-gate-screen").style.display = "none";
+                document.getElementById("main-app-content").style.display = "block";
+                return;
+            }
+
+            document.getElementById("join-gate-screen").style.display = "flex";
+            document.getElementById("main-app-content").style.display = "none";
+
+            const pct = Math.round((joinedCount / total) * 100);
+            document.getElementById("gate-count-txt").innerText = `${joinedCount} of ${total} joined`;
+            document.getElementById("gate-pct-txt").innerText = `${pct}%`;
+            document.getElementById("gate-prog-fill").style.width = `${pct}%`;
+
+            const nextCh = appConfig.gateChannels.find(c => !userState.joinedGateIds.includes(c.id));
+            document.getElementById("gate-next-btn").innerText = nextCh ? `Join next: ${nextCh.name}` : "Continue";
+
+            document.getElementById("gate-channels-list").innerHTML = appConfig.gateChannels.map(ch => {
+                const isDone = userState.joinedGateIds.includes(ch.id);
+                return `
+                    <div class="ch-item ${isDone ? "joined" : ""}">
+                        <div class="ch-left">
+                            <div class="ch-avatar">${ch.name.charAt(0)}</div>
+                            <div>
+                                <div class="ch-name">${ch.name}</div>
+                                <div class="ch-handle">📢 Channel · ${ch.handle}</div>
+                            </div>
+                        </div>
+                        ${isDone
+                            ? `<div class="check-circle"><i class="fas fa-check"></i></div>`
+                            : `<button class="join-pill-btn" onclick="joinGateChannel('${ch.id}', '${ch.url}')">Join ></button>`
+                        }
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function joinGateChannel(id, url) {
+            if (tg && tg.openTelegramLink) {
+                try { tg.openTelegramLink(url); } catch (e) { window.open(url, "_blank"); }
+            } else {
+                window.open(url, "_blank");
+            }
+            if (!userState.joinedGateIds.includes(id)) {
+                userState.joinedGateIds.push(id);
+                saveUser();
+                showToast("✅ Channel verified!");
+            }
+        }
+
+        function handleGateBottomBtn() {
+            const nextCh = appConfig.gateChannels.find(c => !userState.joinedGateIds.includes(c.id));
+            if (nextCh) joinGateChannel(nextCh.id, nextCh.url);
+        }
+
+        function getLevelInfo(refCount) {
+            if (refCount >= 20) return { name: "Gold", next: "Max level reached!", pct: 100 };
+            if (refCount >= 10) return { name: "Silver", next: `${20 - refCount} more invites to Gold`, pct: ((refCount - 10) / 10) * 100 };
+            if (refCount >= 3) return { name: "Bronze", next: `${10 - refCount} more invites to Silver`, pct: ((refCount - 3) / 7) * 100 };
+            return { name: "Starter", next: `${3 - refCount} more invites to Bronze`, pct: (refCount / 3) * 100 };
+        }
+
+        function renderAll() {
+            document.getElementById("btn-open-admin").style.display = String(uid) === ADMIN_ID ? "inline-block" : "none";
+            renderGate();
+
+            const bal = userState.balanceEtb;
+            const minWd = appConfig.minWithdrawEtb;
+            const left = Math.max(0, minWd - bal);
+            const wdPct = Math.min(100, (bal / minWd) * 100);
+            const leftTxt = left > 0 ? `${left.toFixed(2)} ETB more until you can withdraw` : "✅ You can withdraw now!";
+
+            document.getElementById("home-user-tag").innerText = `${userUsername} • ID: ${uid}`;
+            document.getElementById("home-bal-num").innerText = bal % 1 === 0 ? bal.toFixed(0) : bal.toFixed(2);
+            document.getElementById("home-wd-bar").style.width = `${wdPct}%`;
+            document.getElementById("home-wd-left").innerText = leftTxt;
+
+            document.getElementById("wal-bal-num").innerText = bal % 1 === 0 ? bal.toFixed(0) : bal.toFixed(2);
+            document.getElementById("wal-wd-bar").style.width = `${wdPct}%`;
+            document.getElementById("wal-wd-left").innerText = leftTxt;
+
+            const refCnt = userState.referrals.length;
+            const lvl = getLevelInfo(refCnt);
+            document.getElementById("home-level-name").innerText = lvl.name;
+            document.getElementById("home-level-bar").style.width = `${lvl.pct}%`;
+            document.getElementById("home-level-next").innerText = lvl.next;
+
+            document.getElementById("home-ref-count").innerText = String(refCnt);
+            document.getElementById("home-per-ref").innerText = String(appConfig.perRefEtb);
+            document.getElementById("banner-per-ref").innerText = String(appConfig.perRefEtb);
+            document.getElementById("inv-hero-rate").innerText = String(appConfig.perRefEtb);
+
+            // Tasks Tab
+            const totalTasks = appConfig.tasks.length;
+            const doneTasks = appConfig.tasks.filter(t => userState.doneTaskIds.includes(t.id)).length;
+            const leftEtb = appConfig.tasks
+                .filter(t => !userState.doneTaskIds.includes(t.id))
+                .reduce((sum, t) => sum + parseFloat(t.reward || 0), 0);
+
+            document.getElementById("tasks-ring-txt").innerText = `${doneTasks}/${totalTasks}`;
+            document.getElementById("tasks-left-etb").innerText = `${leftEtb} ETB`;
+            document.getElementById("tasks-done-sub").innerText = `${doneTasks} of ${totalTasks} done`;
+
+            document.getElementById("tasks-container").innerHTML = appConfig.tasks.map(t => {
+                const done = userState.doneTaskIds.includes(t.id);
+                return `
+                    <div class="task-list-item">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="icon-sq" style="background:#0ea5e9; color:#fff; border-radius:50%; width:40px; height:40px;">
+                                <i class="fab fa-telegram-plane"></i>
+                            </div>
+                            <div>
+                                <b style="font-size:0.88rem; display:block;">${t.title}</b>
+                                <small style="color:var(--text-muted); font-size:0.74rem;">${t.sub || "Telegram"}</small>
+                            </div>
+                        </div>
+                        <button class="reward-pill ${done ? "done" : ""}" onclick="completeTask('${t.id}', '${t.url}', ${t.reward})">
+                            ${done ? "✓ Done" : `+${t.reward} ETB`}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            // Invite Tab
+            const refLink = `https://t.me/${BOT_USERNAME}?start=${uid}`;
+            document.getElementById("user-ref-link").innerText = refLink;
+            document.getElementById("inv-badge-cnt").innerText = String(refCnt);
+
+            const listItems = userState.referrals.length > 0
+                ? userState.referrals
+                : [{ name: userFirstName, date: "28 Nov 2026", badge: "Joining" }];
+
+            document.getElementById("inv-list-box").innerHTML = listItems.map(r => `
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 0;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="ch-avatar" style="background:#3b1d2a; color:#f87171;">${r.name.charAt(0).toUpperCase()}</div>
+                        <div>
+                            <b style="font-size:0.85rem; display:block;">${r.name}</b>
+                            <small style="color:var(--text-muted); font-size:0.72rem;">${r.date}</small>
+                        </div>
+                    </div>
+                    <span style="background:#1a2639; color:var(--text-muted); padding:4px 10px; border-radius:99px; font-size:0.72rem; font-weight:700;">
+                        ${r.badge || "+" + appConfig.perRefEtb + " ETB"}
+                    </span>
+                </div>
+            `).join("");
+
+            // Wallet Checklist
+            const offDone = userState.doneTaskIds.includes("tk_official");
+            const payDone = userState.doneTaskIds.includes("tk_payment");
+            const elOff = document.getElementById("chk-official");
+            const elPay = document.getElementById("chk-payment");
+            elOff.className = "chk-row" + (offDone ? " ok" : "");
+            elOff.innerHTML = `<span>${offDone ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>'} Official Channel</span><small>${offDone ? "Done" : "Required"}</small>`;
+            elPay.className = "chk-row" + (payDone ? " ok" : "");
+            elPay.innerHTML = `<span>${payDone ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>'} Payment Channel</span><small>${payDone ? "Done" : "Required"}</small>`;
+
+            if (userState.withdrawals.length > 0) {
+                document.getElementById("wd-history-box").innerHTML = userState.withdrawals.map(w => `
+                    <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:0.8rem;">
+                        <div><b>${w.method}</b> • <code>${w.account}</code><br><small style="color:var(--text-muted);">${w.date}</small></div>
+                        <b style="color:var(--green);">-${w.amount} ETB</b>
+                    </div>
+                `).join("");
+            }
+
+            // Leaderboard
+            const sampleTop = [
+                { rank: 4, name: "Mr.", count: 9 },
+                { rank: 5, name: "🔔😊", count: 6 },
+                { rank: 6, name: "B.G", count: 5 },
+                { rank: 7, name: "Felix", count: 2 },
+                { rank: 8, name: "ELITE TOP UP", count: 2 },
+                { rank: 9, name: "Joshua", count: 1 }
+            ];
+            document.getElementById("leaderboard-list").innerHTML = sampleTop.map(row => `
+                <div class="rank-row">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="width:18px; color:var(--text-muted); font-weight:700;">${row.rank}</span>
+                        <div class="ch-avatar" style="width:32px; height:32px; font-size:0.78rem;">${row.name.charAt(0)}</div>
+                        <b>${row.name}</b>
+                    </div>
+                    <b>${row.count}</b>
+                </div>
+            `).join("");
+        }
+
+        function completeTask(id, url, reward) {
+            if (tg && tg.openTelegramLink) {
+                try { tg.openTelegramLink(url); } catch (e) { window.open(url, "_blank"); }
+            } else {
+                window.open(url, "_blank");
+            }
+            if (!userState.doneTaskIds.includes(id)) {
+                userState.doneTaskIds.push(id);
+                userState.balanceEtb += parseFloat(reward || 0);
+                saveUser();
+                showToast(`🎉 +${reward} ETB added to Balance!`);
+            }
+        }
+
+        function copyRefLink() {
+            const link = document.getElementById("user-ref-link").innerText;
+            navigator.clipboard?.writeText(link);
+            showToast("📋 Referral link copied!");
+        }
+
+        function shareRefLink() {
+            const link = document.getElementById("user-ref-link").innerText;
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join NEXBIRR MINI APP and earn ETB!")}`;
+            if (tg && tg.openTelegramLink) {
+                try { tg.openTelegramLink(shareUrl); } catch (e) { window.open(shareUrl, "_blank"); }
+            } else {
+                window.open(shareUrl, "_blank");
+            }
+        }
+
+        async function submitWithdraw() {
+            const method = document.getElementById("wd-method").value;
+            const account = document.getElementById("wd-account").value.trim();
+            const amount = parseFloat(document.getElementById("wd-amount").value);
+
+            if (!account) { showToast("⚠️ Enter your Telebirr or CBE account."); return; }
+            if (isNaN(amount) || amount < appConfig.minWithdrawEtb) {
+                showToast(`⚠️ Minimum withdraw is ${appConfig.minWithdrawEtb} ETB!`);
+                return;
+            }
+            if (userState.balanceEtb < amount) {
+                showToast("⚠️ Insufficient ETB balance!");
+                return;
+            }
+
+            userState.balanceEtb -= amount;
+            userState.withdrawals.unshift({
+                method,
+                account,
+                amount: amount.toFixed(2),
+                date: new Date().toLocaleString()
+            });
+            saveUser();
+            showToast("✅ Withdraw request sent!");
+
+            const msg =
+                `<b>💸 NEXBIRR WITHDRAW REQUEST</b>\n\n` +
+                `<b>👤 User:</b> ${userFirstName} (${userUsername}) • <code>${uid}</code>\n` +
+                `<b>🏦 Method:</b> ${method}\n` +
+                `<b>📋 Account:</b> <code>${account}</code>\n` +
+                `<b>💰 Amount:</b> <b>${amount.toFixed(2)} ETB</b>`;
+
+            try {
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ chat_id: ADMIN_ID, text: msg, parse_mode: "HTML" })
+                });
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ chat_id: PROOF_CHANNEL, text: msg, parse_mode: "HTML" })
+                });
+            } catch (e) {}
+        }
+
+        function switchTab(name) {
+            document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById("view-" + name).classList.add("active");
+            document.getElementById("nav-" + name).classList.add("active");
+        }
+
+        /* ADMIN PANEL FUNCTIONS */
+        function openAdmin() {
+            if (String(uid) !== ADMIN_ID) return;
+            document.getElementById("adm-stats-line").innerText =
+                `Per Ref: ${appConfig.perRefEtb} ETB | Min WD: ${appConfig.minWithdrawEtb} ETB | Channels: ${appConfig.gateChannels.length}`;
+            document.getElementById("adm-per-ref").value = appConfig.perRefEtb;
+            document.getElementById("adm-min-wd").value = appConfig.minWithdrawEtb;
+
+            document.getElementById("adm-channels-manage").innerHTML = appConfig.gateChannels.map(c => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:0.78rem;">
+                    <span>${c.name} (${c.handle})</span>
+                    <button onclick="adminDeleteChannel('${c.id}')" style="background:var(--danger); color:#fff; border:none; padding:3px 8px; border-radius:6px; cursor:pointer;">Remove</button>
+                </div>
+            `).join("");
+
+            document.getElementById("adm-tasks-manage").innerHTML = appConfig.tasks.map(t => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:0.78rem;">
+                    <span>${t.title} (+${t.reward} ETB)</span>
+                    <button onclick="adminDeleteTask('${t.id}')" style="background:var(--danger); color:#fff; border:none; padding:3px 8px; border-radius:6px; cursor:pointer;">Remove</button>
+                </div>
+            `).join("");
+
+            document.getElementById("adm-wd-logs").innerHTML = userState.withdrawals.length > 0
+                ? userState.withdrawals.map(w => `<div>• ${w.method} | <code>${w.account}</code> | <b>${w.amount} ETB</b></div>`).join("")
+                : "No requests yet.";
+
+            document.getElementById("admin-overlay").style.display = "flex";
+        }
+
+        function closeAdmin() { document.getElementById("admin-overlay").style.display = "none"; }
+
+        function adminSaveSettings() {
+            const r = parseFloat(document.getElementById("adm-per-ref").value);
+            const m = parseFloat(document.getElementById("adm-min-wd").value);
+            if (!isNaN(r) && r > 0) appConfig.perRefEtb = r;
+            if (!isNaN(m) && m > 0) appConfig.minWithdrawEtb = m;
+            saveConfig();
+            renderAll();
+            openAdmin();
+            showToast("✅ Settings saved!");
+        }
+
+        function adminAddChannel() {
+            const name = document.getElementById("adm-ch-name").value.trim();
+            let handle = document.getElementById("adm-ch-handle").value.trim();
+            if (!name || !handle) { showToast("⚠️ Enter channel name and @username."); return; }
+            if (!handle.startsWith("@")) handle = "@" + handle;
+            appConfig.gateChannels.push({
+                id: "ch_" + Date.now(),
+                name,
+                handle,
+                url: "https://t.me/" + handle.replace("@", "")
+            });
+            document.getElementById("adm-ch-name").value = "";
+            document.getElementById("adm-ch-handle").value = "";
+            saveConfig();
+            renderAll();
+            openAdmin();
+            showToast("✅ Channel added!");
+        }
+
+        function adminDeleteChannel(id) {
+            appConfig.gateChannels = appConfig.gateChannels.filter(c => c.id !== id);
+            saveConfig();
+            renderAll();
+            openAdmin();
+        }
+
+        function adminAddTask() {
+            const title = document.getElementById("adm-task-title").value.trim();
+            const url = document.getElementById("adm-task-url").value.trim();
+            const reward = parseFloat(document.getElementById("adm-task-reward").value || "1.5");
+            if (!title || !url) { showToast("⚠️ Enter task title and URL."); return; }
+            appConfig.tasks.push({ id: "tk_" + Date.now(), title, sub: "Telegram", url, reward });
+            document.getElementById("adm-task-title").value = "";
+            document.getElementById("adm-task-url").value = "";
+            saveConfig();
+            renderAll();
+            openAdmin();
+            showToast("✅ Task added!");
+        }
+
+        function adminDeleteTask(id) {
+            appConfig.tasks = appConfig.tasks.filter(t => t.id !== id);
+            saveConfig();
+            renderAll();
+            openAdmin();
+        }
+
+        function adminCreditUser() {
+            const tId = document.getElementById("adm-target-uid").value.trim();
+            const addAmt = parseFloat(document.getElementById("adm-add-etb").value);
+            if (!tId || isNaN(addAmt)) return;
+            const cur = parseFloat(localStorage.getItem("nb_bal_" + tId) || "0");
+            localStorage.setItem("nb_bal_" + tId, String(cur + addAmt));
+            if (tId === uid) userState.balanceEtb = cur + addAmt;
+            saveUser();
+            showToast(`✅ +${addAmt} ETB added to ${tId}`);
+        }
+
+        window.addEventListener("load", () => {
+            checkReferralParam();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
