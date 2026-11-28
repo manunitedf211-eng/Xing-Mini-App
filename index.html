@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>NEXBIRR MINI APP</title>
+    <title>Xing Mini App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,7 +13,6 @@
         :root {
             --bg-main: #080d14;
             --card-bg: #111824;
-            --card-bg-2: #162030;
             --border-color: #1f2d42;
             --text-main: #f8fafc;
             --text-muted: #8b9bb4;
@@ -50,14 +49,13 @@
             pointer-events: none;
             transition: all 0.25s ease;
             box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-            max-width: 90%;
+            max-width: 92%;
             text-align: center;
         }
         #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         .wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
 
-        /* TOP HEADER */
         .app-top-bar {
             display: flex;
             justify-content: space-between;
@@ -69,7 +67,7 @@
             align-items: center;
             gap: 8px;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
         }
         .admin-trigger-btn {
             background: linear-gradient(135deg, #f59e0b, #fbbf24);
@@ -77,31 +75,31 @@
             border: none;
             padding: 6px 12px;
             border-radius: 10px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 800;
             cursor: pointer;
             display: none;
         }
 
-        /* STEP 1: JOIN GATE SCREEN */
+        /* GATE SCREEN */
         #join-gate-screen {
             display: none;
             flex-direction: column;
             align-items: center;
-            padding-top: 10px;
+            padding-top: 8px;
         }
         .gate-logo {
-            width: 72px;
-            height: 72px;
+            width: 70px;
+            height: 70px;
             border-radius: 18px;
-            background: linear-gradient(135deg, #22d3ee, #818cf8);
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             color: #06101d;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
         }
         .step-badge {
@@ -109,10 +107,10 @@
             font-weight: 800;
             letter-spacing: 1px;
             color: var(--cyan);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
-        .gate-title { font-size: 1.45rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
-        .gate-sub { font-size: 0.82rem; color: var(--text-muted); text-align: center; max-width: 330px; margin-bottom: 16px; line-height: 1.45; }
+        .gate-title { font-size: 1.38rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
+        .gate-sub { font-size: 0.8rem; color: var(--text-muted); text-align: center; max-width: 340px; margin-bottom: 14px; line-height: 1.45; }
 
         .gate-box {
             width: 100%;
@@ -120,7 +118,7 @@
             border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .progress-header {
             display: flex;
@@ -135,7 +133,7 @@
             background: #1c2738;
             border-radius: 99px;
             overflow: hidden;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .progress-fill {
             height: 100%;
@@ -148,12 +146,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             padding: 10px 8px;
             border-radius: 12px;
             margin-bottom: 6px;
+            border: 1px solid transparent;
         }
         .ch-item.joined { background: rgba(16, 185, 129, 0.08); }
-        .ch-left { display: flex; align-items: center; gap: 10px; }
+        .ch-item.unjoined-alert { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.45); }
+        .ch-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .ch-avatar {
             width: 40px;
             height: 40px;
@@ -166,41 +167,53 @@
             font-size: 0.9rem;
             color: var(--cyan);
             flex-shrink: 0;
+            overflow: hidden;
         }
-        .ch-name { font-size: 0.85rem; font-weight: 700; }
+        .ch-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .ch-name { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .ch-handle { font-size: 0.72rem; color: var(--text-muted); }
         .join-pill-btn {
             background: linear-gradient(135deg, #38bdf8, #818cf8);
             color: #07101d;
             border: none;
-            padding: 7px 14px;
+            padding: 7px 13px;
             border-radius: 20px;
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             cursor: pointer;
+            flex-shrink: 0;
         }
         .check-circle {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: var(--green);
             color: #05130d;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 900;
+            flex-shrink: 0;
         }
-        .gate-bottom-cta {
+        .gate-verify-btn {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             border-radius: 14px;
             border: none;
-            background: linear-gradient(90deg, #38bdf8, #67e8f9);
+            background: linear-gradient(90deg, #10b981, #38bdf8);
             color: #06101d;
             font-weight: 800;
             font-size: 0.9rem;
             cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .gate-status-msg {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            min-height: 20px;
+            color: var(--danger);
         }
 
         /* MAIN APP TABS */
@@ -208,7 +221,6 @@
         .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* GRADIENT BALANCE CARD */
         .hero-card {
             background: linear-gradient(135deg, #56ccf2 0%, #6c8ef5 50%, #9b6ef3 100%);
             border-radius: 20px;
@@ -223,18 +235,22 @@
             gap: 10px;
             margin-bottom: 12px;
         }
-        .hero-logo-sq {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: #fff;
-            color: #0f172a;
+        .user-tg-pic {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 0.85rem;
+            font-size: 1rem;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.7);
+            flex-shrink: 0;
         }
+        .user-tg-pic img { width: 100%; height: 100%; object-fit: cover; }
         .hero-bal-label { font-size: 0.78rem; font-weight: 700; opacity: 0.85; }
         .hero-bal-amount { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin: 2px 0 12px; }
         .hero-bal-amount span { font-size: 1rem; font-weight: 800; }
@@ -255,7 +271,6 @@
         }
         .hero-sub-txt { font-size: 0.78rem; font-weight: 700; opacity: 0.9; }
 
-        /* STANDARD DARK CARD */
         .dark-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -356,7 +371,6 @@
         }
         .quick-tile span { font-size: 0.8rem; font-weight: 700; }
 
-        /* TASKS TAB */
         .page-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
         .task-summary-card {
             background: var(--card-bg);
@@ -399,7 +413,6 @@
         }
         .reward-pill.done { background: #1e293b; color: var(--green); }
 
-        /* INVITE TAB */
         .invite-hero {
             background: linear-gradient(135deg, #56ccf2 0%, #6c8ef5 50%, #9b6ef3 100%);
             border-radius: 20px;
@@ -474,7 +487,6 @@
             font-weight: 600;
         }
 
-        /* WALLET TAB */
         .chk-row {
             display: flex;
             align-items: center;
@@ -485,7 +497,6 @@
         }
         .chk-row.ok { color: var(--green); font-weight: 700; }
 
-        /* TOP LEADERBOARD */
         .podium-wrap {
             display: grid;
             grid-template-columns: 1fr 1.15fr 1fr;
@@ -505,7 +516,9 @@
             font-weight: 900;
             font-size: 1.1rem;
             color: #fff;
+            overflow: hidden;
         }
+        .podium-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .podium-block {
             background: linear-gradient(180deg, #56ccf2, #818cf8);
             color: #07111e;
@@ -526,7 +539,6 @@
             font-size: 0.84rem;
         }
 
-        /* INPUTS & BUTTONS */
         .input-box {
             width: 100%;
             background: #080d14;
@@ -551,7 +563,6 @@
             cursor: pointer;
         }
 
-        /* BOTTOM NAV */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -585,7 +596,6 @@
             font-weight: 800;
         }
 
-        /* ADMIN PANEL OVERLAY */
         #admin-overlay {
             position: fixed;
             inset: 0;
@@ -609,6 +619,24 @@
             top: 0;
             z-index: 10;
         }
+        .adm-switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        .sw-btn {
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 800;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .sw-on { background: var(--green); color: #05130d; }
+        .sw-off { background: var(--danger); color: #fff; }
     </style>
 </head>
 <body>
@@ -618,23 +646,23 @@
         <div class="app-top-bar">
             <div class="brand-pill">
                 <span>👑</span>
-                <span id="app-brand-name">NEXBIRR MINI APP 🚀</span>
+                <span>Xing Mini App</span>
             </div>
             <button class="admin-trigger-btn" id="btn-open-admin" onclick="openAdmin()">
                 <i class="fas fa-shield-alt"></i> Admin Panel
             </button>
         </div>
 
-        <!-- STEP 1: JOIN CHANNELS GATE -->
+        <!-- MANDATORY CHANNEL GATE (NO BYPASS UNTIL VERIFIED) -->
         <div id="join-gate-screen">
-            <div class="gate-logo">NexB</div>
-            <div class="step-badge">STEP 1 OF 2</div>
-            <h1 class="gate-title">Join to unlock your rewards</h1>
-            <p class="gate-sub">Join the channels below, then come back here. We check automatically.</p>
+            <div class="gate-logo">XING</div>
+            <div class="step-badge">CHANNEL VERIFICATION</div>
+            <h1 class="gate-title">Join channels to unlock Xing Mini App</h1>
+            <p class="gate-sub">Join all channels below, then tap <b>Verify</b>. We verify membership directly.</p>
 
             <div class="gate-box">
                 <div class="progress-header">
-                    <span id="gate-count-txt">0 of 6 joined</span>
+                    <span id="gate-count-txt">0 of 3 joined</span>
                     <span id="gate-pct-txt" style="color:var(--cyan);">0%</span>
                 </div>
                 <div class="progress-track">
@@ -643,9 +671,10 @@
                 <div id="gate-channels-list"></div>
             </div>
 
-            <button class="gate-bottom-cta" id="gate-next-btn" onclick="handleGateBottomBtn()">
-                Join next channel
+            <button class="gate-verify-btn" id="gate-verify-btn" onclick="verifyChannelsGate()">
+                <i class="fas fa-check-circle"></i> Verify
             </button>
+            <div class="gate-status-msg" id="gate-status-msg"></div>
         </div>
 
         <!-- MAIN APP CONTENT -->
@@ -654,10 +683,10 @@
             <section id="view-home" class="tab-view active">
                 <div class="hero-card">
                     <div class="hero-header">
-                        <div class="hero-logo-sq">NexB</div>
+                        <div class="user-tg-pic" id="home-user-avatar">U</div>
                         <div>
-                            <b style="font-size:0.92rem;">👑 NEXBIRR MINI APP 🚀</b>
-                            <div style="font-size:0.72rem; opacity:0.85;" id="home-user-tag">@Niro_X12</div>
+                            <b style="font-size:0.95rem; display:block;" id="home-user-fullname">Telegram User</b>
+                            <div style="font-size:0.75rem; opacity:0.88;" id="home-user-handle">@username • ID: 0</div>
                         </div>
                     </div>
                     <div class="hero-bal-label">Balance</div>
@@ -693,7 +722,7 @@
                     <div class="split-col">
                         <div class="icon-sq" style="color:var(--green);"><i class="fas fa-coins"></i></div>
                         <div>
-                            <b><span id="home-per-ref">5</span> ETB</b>
+                            <b><span id="home-per-ref">3</span> ETB</b>
                             <small>Per referral</small>
                         </div>
                     </div>
@@ -705,7 +734,7 @@
                         <div>
                             <b style="font-size:0.92rem;">Invite friends</b>
                             <small style="display:block; color:var(--text-muted); font-size:0.76rem;">
-                                Earn <span id="banner-per-ref">5</span> ETB for every friend who joins
+                                Earn <span id="banner-per-ref">3</span> ETB for every friend who joins
                             </small>
                         </div>
                     </div>
@@ -748,17 +777,17 @@
                 <div class="invite-hero">
                     <div class="handshake-box">🤝</div>
                     <div style="font-weight:800; font-size:1.05rem;">Invite friends</div>
-                    <div style="font-size:2.1rem; font-weight:900; margin:4px 0;">+<span id="inv-hero-rate">5</span> <span style="font-size:1rem;">ETB per friend</span></div>
+                    <div style="font-size:2.1rem; font-weight:900; margin:4px 0;">+<span id="inv-hero-rate">3</span> <span style="font-size:1rem;">ETB per friend</span></div>
 
                     <div class="link-copy-row">
-                        <code id="user-ref-link">https://t.me/Vexo_1mining_Bot?start=8797798511</code>
-                        <button class="copy-sq-btn" onclick="copyRefLink()"><i class="fas fa-copy"></i></button>
+                        <code id="user-ref-link">https://t.me/Xing_1Mini_Bot?start=0</code>
+                        <button class="copy-sq-btn" onclick="copyRefLink()" title="Copy"><i class="fas fa-copy"></i></button>
                     </div>
 
                     <button class="share-dark-btn" onclick="shareRefLink()">
                         <i class="fas fa-share-nodes"></i> Share
                     </button>
-                    <div style="font-size:0.78rem; font-weight:700; cursor:pointer;" onclick="shareRefLink()">
+                    <div style="font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="shareToStory()">
                         <i class="fas fa-camera"></i> Share to story
                     </div>
                 </div>
@@ -800,15 +829,8 @@
 
                 <b style="font-size:0.92rem; display:block; margin-bottom:8px;">Withdraw</b>
                 <div class="dark-card">
-                    <b style="font-size:0.84rem; display:block; margin-bottom:6px;">Finish these first:</b>
-                    <div class="chk-row" id="chk-official">
-                        <span><i class="far fa-circle"></i> Official Channel</span>
-                        <small>Required</small>
-                    </div>
-                    <div class="chk-row" id="chk-payment">
-                        <span><i class="far fa-circle"></i> Payment Channel</span>
-                        <small>Required</small>
-                    </div>
+                    <b style="font-size:0.84rem; display:block; margin-bottom:6px;">Channel Membership Status:</b>
+                    <div id="wallet-ch-checks"></div>
 
                     <div style="margin-top:10px;">
                         <select id="wd-method" class="input-box">
@@ -827,31 +849,10 @@
                 </div>
             </section>
 
-            <!-- 5. TOP TAB -->
+            <!-- 5. TOP TAB (ONLY REAL REGISTERED USERS) -->
             <section id="view-top" class="tab-view">
                 <h2 class="page-title">Top inviters</h2>
-                <div class="podium-wrap">
-                    <div>
-                        <div class="podium-avatar" style="background:#3b82f6;">B</div>
-                        <div style="font-size:0.78rem; font-weight:700;">Bäîñt</div>
-                        <div style="font-size:0.75rem; color:var(--cyan); font-weight:800;">21</div>
-                        <div class="podium-block" style="height:64px;">2</div>
-                    </div>
-                    <div>
-                        <div class="podium-avatar" style="background:#9333ea; width:60px; height:60px; border:2px solid var(--gold);">B</div>
-                        <div style="font-size:0.82rem; font-weight:800;">Bini tech 👑</div>
-                        <div style="font-size:0.8rem; color:var(--gold); font-weight:900;">27</div>
-                        <div class="podium-block" style="height:86px;">1</div>
-                    </div>
-                    <div>
-                        <div class="podium-avatar" style="background:#6366f1;">M</div>
-                        <div style="font-size:0.78rem; font-weight:700;">Minte</div>
-                        <div style="font-size:0.75rem; color:var(--cyan); font-weight:800;">14</div>
-                        <div class="podium-block" style="height:50px;">3</div>
-                    </div>
-                </div>
-
-                <div class="dark-card" id="leaderboard-list"></div>
+                <div id="real-leaderboard-box"></div>
             </section>
         </div>
     </div>
@@ -879,56 +880,53 @@
     <div id="admin-overlay">
         <div class="adm-bar">
             <div>
-                <b style="color:var(--gold); font-size:0.95rem;"><i class="fas fa-shield-alt"></i> NEXBIRR ADMIN PANEL</b>
+                <b style="color:var(--gold); font-size:0.95rem;"><i class="fas fa-shield-alt"></i> XING ADMIN PANEL</b>
                 <div id="adm-stats-line" style="font-size:0.72rem; color:var(--cyan);"></div>
             </div>
             <button onclick="closeAdmin()" style="background:var(--danger); color:#fff; border:none; padding:7px 12px; border-radius:9px; font-weight:800; cursor:pointer;">Close</button>
         </div>
 
         <div class="dark-card">
-            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">⚙️ Economy & Withdraw Settings</b>
-            <label style="font-size:0.74rem; color:var(--text-muted);">Per Referral Reward (ETB)</label>
-            <input type="number" step="0.5" id="adm-per-ref" class="input-box" placeholder="5">
-            <label style="font-size:0.74rem; color:var(--text-muted);">Minimum Withdraw (ETB)</label>
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:6px;">🛡️ Security & Referral Settings</b>
+            <div class="adm-switch-row">
+                <span>Multi Account Protection</span>
+                <button class="sw-btn" id="adm-multi-sw" onclick="adminToggleMulti()">ON</button>
+            </div>
+            <label style="font-size:0.74rem; color:var(--text-muted); display:block; margin-top:6px;">Per Referral Reward (ETB)</label>
+            <input type="number" step="0.5" id="adm-per-ref" class="input-box" placeholder="3">
+            <label style="font-size:0.74rem; color:var(--text-muted); display:block;">Minimum Withdraw (ETB)</label>
             <input type="number" step="1" id="adm-min-wd" class="input-box" placeholder="50">
             <button class="primary-btn" onclick="adminSaveSettings()">Save Settings</button>
         </div>
 
         <div class="dark-card">
-            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">📢 Manage Required Join Channels</b>
-            <input type="text" id="adm-ch-name" class="input-box" placeholder="Channel Title (e.g. Official Channel)">
-            <input type="text" id="adm-ch-handle" class="input-box" placeholder="@ChannelUsername">
-            <button class="primary-btn" onclick="adminAddChannel()">+ Add Channel</button>
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">📢 Add / Remove Required Channels</b>
+            <input type="text" id="adm-ch-handle" class="input-box" placeholder="@ChannelUsername (e.g. @Crypto_Topup_F)">
+            <button class="primary-btn" onclick="adminAddChannel()">+ Add Channel (Auto Profile)</button>
             <div id="adm-channels-manage" style="margin-top:10px;"></div>
         </div>
 
         <div class="dark-card">
-            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">✅ Manage Earn Tasks (+ETB)</b>
-            <input type="text" id="adm-task-title" class="input-box" placeholder="Task Title (e.g. Join Payment Channel)">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">📣 Broadcast Message to Registered Users</b>
+            <textarea id="adm-bcast-msg" class="input-box" rows="3" placeholder="Write announcement or broadcast message..."></textarea>
+            <button class="primary-btn" onclick="adminSendBroadcast()">Send Broadcast</button>
+        </div>
+
+        <div class="dark-card">
+            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">✅ Add / Remove Earn Tasks (+ETB)</b>
+            <input type="text" id="adm-task-title" class="input-box" placeholder="Task Title">
             <input type="text" id="adm-task-url" class="input-box" placeholder="https://t.me/...">
             <input type="number" step="0.5" id="adm-task-reward" class="input-box" placeholder="Reward ETB (e.g. 1.5)">
             <button class="primary-btn" onclick="adminAddTask()">+ Add Task</button>
             <div id="adm-tasks-manage" style="margin-top:10px;"></div>
         </div>
-
-        <div class="dark-card">
-            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">💰 Add User Balance (ETB)</b>
-            <input type="text" id="adm-target-uid" class="input-box" placeholder="User Telegram ID">
-            <input type="number" step="0.5" id="adm-add-etb" class="input-box" placeholder="Amount ETB to Add">
-            <button class="primary-btn" onclick="adminCreditUser()">Add ETB to User</button>
-        </div>
-
-        <div class="dark-card">
-            <b style="color:var(--gold); font-size:0.85rem; display:block; margin-bottom:8px;">💸 Recent Withdraw Requests</b>
-            <div id="adm-wd-logs" style="font-size:0.78rem; color:var(--text-muted);">No requests yet.</div>
-        </div>
     </div>
 
     <script>
         const ADMIN_ID = "8797798511";
-        const BOT_USERNAME = "Vexo_1mining_Bot";
-        const BOT_TOKEN = "9298663200:AAE7mp2mlZPxxXtqt9SBIoYtKzPXB2F-0SE";
-        const PROOF_CHANNEL = "@proof_vexo";
+        const BOT_USERNAME = "Xing_1Mini_Bot";
+        const BOT_TOKEN = "9190437796:AAEuHSMzr_g2YMq_V1Ve9hEYbdRhyn7OeGs";
+        const PROOF_CHANNEL = "@Niro_pay";
 
         let tg = window.Telegram ? window.Telegram.WebApp : null;
         if (tg) {
@@ -936,49 +934,68 @@
         }
 
         let uid = "8797798511";
-        let userFirstName = "Niro";
-        let userUsername = "@Niro_X12";
+        let userFirstName = "Telegram User";
+        let userUsername = "@username";
+        let userPhotoUrl = "";
 
         if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
             const u = tg.initDataUnsafe.user;
             uid = String(u.id);
-            userFirstName = u.first_name || "User";
-            userUsername = u.username ? "@" + u.username : userFirstName;
+            userFirstName = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Telegram User";
+            userUsername = u.username ? "@" + u.username : "No username";
+            userPhotoUrl = u.photo_url || "";
         }
 
-        let appConfig = JSON.parse(localStorage.getItem("nexbirr_config_v1") || "null") || {
-            perRefEtb: 5,
+        let appConfig = JSON.parse(localStorage.getItem("xing_config_v1") || "null") || {
+            perRefEtb: 3,
             minWithdrawEtb: 50,
+            multiAccountOn: true,
+            broadcastNotice: "",
             gateChannels: [
-                { id: "c1", name: "BINI TECH online ⚡", handle: "@Human_tech", url: "https://t.me/Human_tech" },
-                { id: "c2", name: "Official Channel", handle: "@Crypto_Topup_F", url: "https://t.me/Crypto_Topup_F" },
-                { id: "c3", name: "Birr Lab Tech", handle: "@Birr_lab_Tech", url: "https://t.me/Birr_lab_Tech" },
-                { id: "c4", name: "NeXBirr Payment", handle: "@proof_vexo", url: "https://t.me/proof_vexo" }
+                { id: "ch_crypto_topup_f", name: "Crypto Topup", handle: "@Crypto_Topup_F", url: "https://t.me/Crypto_Topup_F", photo: "" },
+                { id: "ch_birr_lab_tech", name: "Birr Lab Tech", handle: "@Birr_lab_Tech", url: "https://t.me/Birr_lab_Tech", photo: "" },
+                { id: "ch_niro_pay", name: "Niro Pay", handle: "@Niro_pay", url: "https://t.me/Niro_pay", photo: "" }
             ],
             tasks: [
-                { id: "tk_official", title: "Official Channel", sub: "Telegram", url: "https://t.me/Crypto_Topup_F", reward: 1.5 },
-                { id: "tk_payment", title: "Payment Channel", sub: "Telegram", url: "https://t.me/proof_vexo", reward: 1.5 }
+                { id: "tk_1", title: "Join Sponsor 1", sub: "@Crypto_Topup_F", url: "https://t.me/Crypto_Topup_F", reward: 1.5 },
+                { id: "tk_2", title: "Join Sponsor 2", sub: "@Birr_lab_Tech", url: "https://t.me/Birr_lab_Tech", reward: 1.5 }
             ]
         };
 
         let userState = {
-            balanceEtb: parseFloat(localStorage.getItem("nb_bal_" + uid) || "0"),
-            joinedGateIds: JSON.parse(localStorage.getItem("nb_gate_" + uid) || "[]"),
-            doneTaskIds: JSON.parse(localStorage.getItem("nb_tasks_" + uid) || "[]"),
-            referrals: JSON.parse(localStorage.getItem("nb_refs_" + uid) || "[]"),
-            withdrawals: JSON.parse(localStorage.getItem("nb_wds_" + uid) || "[]")
+            balanceEtb: parseFloat(localStorage.getItem("xing_bal_" + uid) || "0"),
+            verifiedOk: localStorage.getItem("xing_gate_ok_" + uid) === "1",
+            unjoinedHandles: JSON.parse(localStorage.getItem("xing_unjoined_" + uid) || "[]"),
+            doneTaskIds: JSON.parse(localStorage.getItem("xing_tasks_" + uid) || "[]"),
+            referrals: JSON.parse(localStorage.getItem("xing_refs_" + uid) || "[]"),
+            withdrawals: JSON.parse(localStorage.getItem("xing_wds_" + uid) || "[]")
         };
 
         function saveConfig() {
-            localStorage.setItem("nexbirr_config_v1", JSON.stringify(appConfig));
+            localStorage.setItem("xing_config_v1", JSON.stringify(appConfig));
+        }
+
+        function syncRegisteredUser() {
+            const registry = JSON.parse(localStorage.getItem("xing_registered_users") || "{}");
+            registry[uid] = {
+                uid: uid,
+                name: userFirstName,
+                username: userUsername,
+                photo: userPhotoUrl,
+                refCount: userState.referrals.length,
+                balanceEtb: userState.balanceEtb
+            };
+            localStorage.setItem("xing_registered_users", JSON.stringify(registry));
         }
 
         function saveUser() {
-            localStorage.setItem("nb_bal_" + uid, String(userState.balanceEtb));
-            localStorage.setItem("nb_gate_" + uid, JSON.stringify(userState.joinedGateIds));
-            localStorage.setItem("nb_tasks_" + uid, JSON.stringify(userState.doneTaskIds));
-            localStorage.setItem("nb_refs_" + uid, JSON.stringify(userState.referrals));
-            localStorage.setItem("nb_wds_" + uid, JSON.stringify(userState.withdrawals));
+            localStorage.setItem("xing_bal_" + uid, String(userState.balanceEtb));
+            localStorage.setItem("xing_gate_ok_" + uid, userState.verifiedOk ? "1" : "0");
+            localStorage.setItem("xing_unjoined_" + uid, JSON.stringify(userState.unjoinedHandles));
+            localStorage.setItem("xing_tasks_" + uid, JSON.stringify(userState.doneTaskIds));
+            localStorage.setItem("xing_refs_" + uid, JSON.stringify(userState.referrals));
+            localStorage.setItem("xing_wds_" + uid, JSON.stringify(userState.withdrawals));
+            syncRegisteredUser();
             renderAll();
         }
 
@@ -986,84 +1003,154 @@
             const el = document.getElementById("toast");
             el.innerText = msg;
             el.classList.add("show");
-            setTimeout(() => el.classList.remove("show"), 2600);
+            setTimeout(() => el.classList.remove("show"), 2700);
         }
 
-        function checkReferralParam() {
-            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
-                const sp = String(tg.initDataUnsafe.start_param).replace("ref_", "");
-                if (sp && sp !== uid && !localStorage.getItem("nb_ref_done_" + uid)) {
-                    localStorage.setItem("nb_ref_done_" + uid, "1");
-                    const invBal = parseFloat(localStorage.getItem("nb_bal_" + sp) || "0");
-                    localStorage.setItem("nb_bal_" + sp, String(invBal + appConfig.perRefEtb));
-                    const invRefs = JSON.parse(localStorage.getItem("nb_refs_" + sp) || "[]");
-                    invRefs.unshift({
-                        name: userFirstName,
-                        date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-                    });
-                    localStorage.setItem("nb_refs_" + sp, JSON.stringify(invRefs));
+        function checkMultiAccount() {
+            if (!appConfig.multiAccountOn || String(uid) === ADMIN_ID) return false;
+            const fp = [navigator.platform, screen.width + "x" + screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone].join("|");
+            const owner = localStorage.getItem("xing_fp_" + fp);
+            if (owner && String(owner) !== String(uid)) {
+                document.getElementById("join-gate-screen").style.display = "flex";
+                document.getElementById("main-app-content").style.display = "none";
+                document.getElementById("gate-status-msg").innerText = "Multi account is not allowed on this device.";
+                return true;
+            }
+            localStorage.setItem("xing_fp_" + fp, String(uid));
+            return false;
+        }
+
+        async function fetchChannelProfile(handle) {
+            const clean = handle.startsWith("@") ? handle : "@" + handle;
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChat?chat_id=${encodeURIComponent(clean)}`);
+                const data = await res.json();
+                if (data && data.ok && data.result) {
+                    const title = data.result.title || clean.replace("@", "");
+                    let photoUrl = "";
+                    if (data.result.photo && data.result.photo.small_file_id) {
+                        const fRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getFile?file_id=${encodeURIComponent(data.result.photo.small_file_id)}`);
+                        const fData = await fRes.json();
+                        if (fData && fData.ok && fData.result && fData.result.file_path) {
+                            photoUrl = `https://api.telegram.org/file/bot${BOT_TOKEN}/${fData.result.file_path}`;
+                        }
+                    }
+                    return { title, photoUrl };
                 }
+            } catch (e) {}
+            return { title: clean.replace("@", ""), photoUrl: "" };
+        }
+
+        async function hydrateChannelProfiles() {
+            let changed = false;
+            for (let i = 0; i < appConfig.gateChannels.length; i++) {
+                const ch = appConfig.gateChannels[i];
+                if (!ch.photo) {
+                    const info = await fetchChannelProfile(ch.handle);
+                    if (info.title) ch.name = info.title;
+                    if (info.photoUrl) ch.photo = info.photoUrl;
+                    changed = true;
+                }
+            }
+            if (changed) {
+                saveConfig();
+                renderAll();
             }
         }
 
-        function renderGate() {
-            const total = appConfig.gateChannels.length;
-            const joinedCount = appConfig.gateChannels.filter(c => userState.joinedGateIds.includes(c.id)).length;
-            const isAdmin = String(uid) === ADMIN_ID;
+        async function isUserMemberOfChannel(handle) {
+            const clean = handle.startsWith("@") ? handle : "@" + handle;
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(clean)}&user_id=${uid}`);
+                const data = await res.json();
+                if (data && data.ok && data.result) {
+                    return ["member", "administrator", "creator"].includes(data.result.status);
+                }
+            } catch (e) {}
+            return false;
+        }
 
-            if (total === 0 || joinedCount >= total || isAdmin) {
-                document.getElementById("join-gate-screen").style.display = "none";
-                document.getElementById("main-app-content").style.display = "block";
+        async function checkUnjoinStatusOnOpen() {
+            if (String(uid) === ADMIN_ID || appConfig.gateChannels.length === 0) {
+                userState.verifiedOk = true;
+                userState.unjoinedHandles = [];
+                saveUser();
+                return;
+            }
+            if (!userState.verifiedOk) return;
+
+            const leftList = [];
+            for (const ch of appConfig.gateChannels) {
+                const ok = await isUserMemberOfChannel(ch.handle);
+                if (!ok) leftList.push(ch.handle);
+            }
+
+            if (leftList.length > 0) {
+                userState.verifiedOk = false;
+                userState.unjoinedHandles = leftList;
+                saveUser();
+                document.getElementById("gate-status-msg").innerText =
+                    `You left / unjoined: ${leftList.join(", ")}. Please join again and tap Verify.`;
+            } else {
+                userState.unjoinedHandles = [];
+                saveUser();
+            }
+        }
+
+        async function verifyChannelsGate() {
+            const statusEl = document.getElementById("gate-status-msg");
+            statusEl.style.color = "var(--cyan)";
+            statusEl.innerText = "Checking channel membership...";
+
+            const notJoined = [];
+            for (const ch of appConfig.gateChannels) {
+                const ok = await isUserMemberOfChannel(ch.handle);
+                if (!ok) notJoined.push(ch.handle);
+            }
+
+            if (notJoined.length > 0) {
+                userState.verifiedOk = false;
+                userState.unjoinedHandles = notJoined;
+                saveUser();
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = `Not joined yet: ${notJoined.join(", ")}`;
                 return;
             }
 
-            document.getElementById("join-gate-screen").style.display = "flex";
-            document.getElementById("main-app-content").style.display = "none";
-
-            const pct = Math.round((joinedCount / total) * 100);
-            document.getElementById("gate-count-txt").innerText = `${joinedCount} of ${total} joined`;
-            document.getElementById("gate-pct-txt").innerText = `${pct}%`;
-            document.getElementById("gate-prog-fill").style.width = `${pct}%`;
-
-            const nextCh = appConfig.gateChannels.find(c => !userState.joinedGateIds.includes(c.id));
-            document.getElementById("gate-next-btn").innerText = nextCh ? `Join next: ${nextCh.name}` : "Continue";
-
-            document.getElementById("gate-channels-list").innerHTML = appConfig.gateChannels.map(ch => {
-                const isDone = userState.joinedGateIds.includes(ch.id);
-                return `
-                    <div class="ch-item ${isDone ? "joined" : ""}">
-                        <div class="ch-left">
-                            <div class="ch-avatar">${ch.name.charAt(0)}</div>
-                            <div>
-                                <div class="ch-name">${ch.name}</div>
-                                <div class="ch-handle">📢 Channel · ${ch.handle}</div>
-                            </div>
-                        </div>
-                        ${isDone
-                            ? `<div class="check-circle"><i class="fas fa-check"></i></div>`
-                            : `<button class="join-pill-btn" onclick="joinGateChannel('${ch.id}', '${ch.url}')">Join ></button>`
-                        }
-                    </div>
-                `;
-            }).join("");
+            userState.verifiedOk = true;
+            userState.unjoinedHandles = [];
+            applyReferralCreditIfPending();
+            saveUser();
+            statusEl.style.color = "var(--green)";
+            statusEl.innerText = "Verified!";
         }
 
-        function joinGateChannel(id, url) {
+        function applyReferralCreditIfPending() {
+            const pendingRef = localStorage.getItem("xing_pending_ref_" + uid);
+            const alreadyCredited = localStorage.getItem("xing_ref_credited_" + uid);
+            if (pendingRef && pendingRef !== uid && !alreadyCredited) {
+                localStorage.setItem("xing_ref_credited_" + uid, "1");
+                const invBal = parseFloat(localStorage.getItem("xing_bal_" + pendingRef) || "0");
+                localStorage.setItem("xing_bal_" + pendingRef, String(invBal + appConfig.perRefEtb));
+                const invRefs = JSON.parse(localStorage.getItem("xing_refs_" + pendingRef) || "[]");
+                invRefs.unshift({
+                    uid: uid,
+                    name: userFirstName,
+                    username: userUsername,
+                    photo: userPhotoUrl,
+                    date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+                    reward: appConfig.perRefEtb
+                });
+                localStorage.setItem("xing_refs_" + pendingRef, JSON.stringify(invRefs));
+            }
+        }
+
+        function openChannelLink(url) {
             if (tg && tg.openTelegramLink) {
                 try { tg.openTelegramLink(url); } catch (e) { window.open(url, "_blank"); }
             } else {
                 window.open(url, "_blank");
             }
-            if (!userState.joinedGateIds.includes(id)) {
-                userState.joinedGateIds.push(id);
-                saveUser();
-                showToast("✅ Channel verified!");
-            }
-        }
-
-        function handleGateBottomBtn() {
-            const nextCh = appConfig.gateChannels.find(c => !userState.joinedGateIds.includes(c.id));
-            if (nextCh) joinGateChannel(nextCh.id, nextCh.url);
         }
 
         function getLevelInfo(refCount) {
@@ -1073,17 +1160,67 @@
             return { name: "Starter", next: `${3 - refCount} more invites to Bronze`, pct: (refCount / 3) * 100 };
         }
 
+        function renderGate() {
+            const isAdmin = String(uid) === ADMIN_ID;
+            const total = appConfig.gateChannels.length;
+
+            if (isAdmin || total === 0 || userState.verifiedOk) {
+                document.getElementById("join-gate-screen").style.display = "none";
+                document.getElementById("main-app-content").style.display = "block";
+                return;
+            }
+
+            document.getElementById("join-gate-screen").style.display = "flex";
+            document.getElementById("main-app-content").style.display = "none";
+
+            const unjoinedSet = new Set(userState.unjoinedHandles || []);
+            const joinedEst = Math.max(0, total - unjoinedSet.size);
+            const pct = Math.round((joinedEst / total) * 100);
+            document.getElementById("gate-count-txt").innerText = `${joinedEst} of ${total} joined`;
+            document.getElementById("gate-pct-txt").innerText = `${pct}%`;
+            document.getElementById("gate-prog-fill").style.width = `${pct}%`;
+
+            document.getElementById("gate-channels-list").innerHTML = appConfig.gateChannels.map(ch => {
+                const isUnjoined = unjoinedSet.has(ch.handle);
+                const avatarContent = ch.photo
+                    ? `<img src="${ch.photo}" alt="${ch.name}">`
+                    : `<span>${(ch.name || "C").charAt(0).toUpperCase()}</span>`;
+                return `
+                    <div class="ch-item ${isUnjoined ? "unjoined-alert" : ""}">
+                        <div class="ch-left">
+                            <div class="ch-avatar">${avatarContent}</div>
+                            <div style="min-width:0;">
+                                <div class="ch-name">${ch.name}</div>
+                                <div class="ch-handle">${ch.handle}</div>
+                            </div>
+                        </div>
+                        <button class="join-pill-btn" onclick="openChannelLink('${ch.url}')">Join</button>
+                    </div>
+                `;
+            }).join("");
+        }
+
         function renderAll() {
             document.getElementById("btn-open-admin").style.display = String(uid) === ADMIN_ID ? "inline-block" : "none";
+            if (checkMultiAccount()) return;
             renderGate();
+
+            // User Profile, Name & Username
+            const picBox = document.getElementById("home-user-avatar");
+            if (userPhotoUrl) {
+                picBox.innerHTML = `<img src="${userPhotoUrl}" alt="${userFirstName}">`;
+            } else {
+                picBox.innerText = userFirstName.charAt(0).toUpperCase() || "U";
+            }
+            document.getElementById("home-user-fullname").innerText = userFirstName;
+            document.getElementById("home-user-handle").innerText = `${userUsername} • ID: ${uid}`;
 
             const bal = userState.balanceEtb;
             const minWd = appConfig.minWithdrawEtb;
             const left = Math.max(0, minWd - bal);
             const wdPct = Math.min(100, (bal / minWd) * 100);
-            const leftTxt = left > 0 ? `${left.toFixed(2)} ETB more until you can withdraw` : "✅ You can withdraw now!";
+            const leftTxt = left > 0 ? `${left.toFixed(2)} ETB more until you can withdraw` : "Ready to withdraw";
 
-            document.getElementById("home-user-tag").innerText = `${userUsername} • ID: ${uid}`;
             document.getElementById("home-bal-num").innerText = bal % 1 === 0 ? bal.toFixed(0) : bal.toFixed(2);
             document.getElementById("home-wd-bar").style.width = `${wdPct}%`;
             document.getElementById("home-wd-left").innerText = leftTxt;
@@ -1128,7 +1265,7 @@
                             </div>
                         </div>
                         <button class="reward-pill ${done ? "done" : ""}" onclick="completeTask('${t.id}', '${t.url}', ${t.reward})">
-                            ${done ? "✓ Done" : `+${t.reward} ETB`}
+                            ${done ? "Done" : `+${t.reward} ETB`}
                         </button>
                     </div>
                 `;
@@ -1139,34 +1276,31 @@
             document.getElementById("user-ref-link").innerText = refLink;
             document.getElementById("inv-badge-cnt").innerText = String(refCnt);
 
-            const listItems = userState.referrals.length > 0
-                ? userState.referrals
-                : [{ name: userFirstName, date: "28 Nov 2026", badge: "Joining" }];
-
-            document.getElementById("inv-list-box").innerHTML = listItems.map(r => `
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 0;">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <div class="ch-avatar" style="background:#3b1d2a; color:#f87171;">${r.name.charAt(0).toUpperCase()}</div>
-                        <div>
-                            <b style="font-size:0.85rem; display:block;">${r.name}</b>
-                            <small style="color:var(--text-muted); font-size:0.72rem;">${r.date}</small>
+            if (userState.referrals.length === 0) {
+                document.getElementById("inv-list-box").innerHTML =
+                    `<div style="text-align:center; color:var(--text-muted); font-size:0.8rem; padding:10px 0;">No referrals yet.</div>`;
+            } else {
+                document.getElementById("inv-list-box").innerHTML = userState.referrals.map(r => `
+                    <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border-color);">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="ch-avatar">${r.photo ? `<img src="${r.photo}">` : (r.name || "U").charAt(0).toUpperCase()}</div>
+                            <div>
+                                <b style="font-size:0.84rem; display:block;">${r.name}</b>
+                                <small style="color:var(--text-muted); font-size:0.72rem;">${r.username || ""} • ${r.date}</small>
+                            </div>
                         </div>
+                        <span style="color:var(--green); font-size:0.76rem; font-weight:800;">+${r.reward || appConfig.perRefEtb} ETB</span>
                     </div>
-                    <span style="background:#1a2639; color:var(--text-muted); padding:4px 10px; border-radius:99px; font-size:0.72rem; font-weight:700;">
-                        ${r.badge || "+" + appConfig.perRefEtb + " ETB"}
-                    </span>
+                `).join("");
+            }
+
+            // Wallet Channel Checks
+            document.getElementById("wallet-ch-checks").innerHTML = appConfig.gateChannels.map(ch => `
+                <div class="chk-row ok">
+                    <span><i class="fas fa-check-circle"></i> ${ch.name} (${ch.handle})</span>
+                    <small>Verified</small>
                 </div>
             `).join("");
-
-            // Wallet Checklist
-            const offDone = userState.doneTaskIds.includes("tk_official");
-            const payDone = userState.doneTaskIds.includes("tk_payment");
-            const elOff = document.getElementById("chk-official");
-            const elPay = document.getElementById("chk-payment");
-            elOff.className = "chk-row" + (offDone ? " ok" : "");
-            elOff.innerHTML = `<span>${offDone ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>'} Official Channel</span><small>${offDone ? "Done" : "Required"}</small>`;
-            elPay.className = "chk-row" + (payDone ? " ok" : "");
-            elPay.innerHTML = `<span>${payDone ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>'} Payment Channel</span><small>${payDone ? "Done" : "Required"}</small>`;
 
             if (userState.withdrawals.length > 0) {
                 document.getElementById("wd-history-box").innerHTML = userState.withdrawals.map(w => `
@@ -1177,55 +1311,81 @@
                 `).join("");
             }
 
-            // Leaderboard
-            const sampleTop = [
-                { rank: 4, name: "Mr.", count: 9 },
-                { rank: 5, name: "🔔😊", count: 6 },
-                { rank: 6, name: "B.G", count: 5 },
-                { rank: 7, name: "Felix", count: 2 },
-                { rank: 8, name: "ELITE TOP UP", count: 2 },
-                { rank: 9, name: "Joshua", count: 1 }
-            ];
-            document.getElementById("leaderboard-list").innerHTML = sampleTop.map(row => `
-                <div class="rank-row">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <span style="width:18px; color:var(--text-muted); font-weight:700;">${row.rank}</span>
-                        <div class="ch-avatar" style="width:32px; height:32px; font-size:0.78rem;">${row.name.charAt(0)}</div>
-                        <b>${row.name}</b>
-                    </div>
-                    <b>${row.count}</b>
-                </div>
-            `).join("");
+            // Real Registered Users Leaderboard ONLY
+            const registry = JSON.parse(localStorage.getItem("xing_registered_users") || "{}");
+            const realUsers = Object.values(registry).sort((a, b) => (b.refCount || 0) - (a.refCount || 0));
+
+            if (realUsers.length === 0) {
+                document.getElementById("real-leaderboard-box").innerHTML =
+                    `<div class="dark-card" style="text-align:center; color:var(--text-muted); font-size:0.82rem;">No registered users yet.</div>`;
+            } else {
+                const top3 = realUsers.slice(0, 3);
+                const rest = realUsers.slice(3);
+
+                let podiumHtml = "";
+                if (top3.length >= 1) {
+                    const p1 = top3[0];
+                    const p2 = top3[1];
+                    const p3 = top3[2];
+                    podiumHtml = `<div class="podium-wrap">`;
+                    podiumHtml += p2
+                        ? `<div><div class="podium-avatar" style="background:#3b82f6;">${p2.photo ? `<img src="${p2.photo}">` : p2.name.charAt(0)}</div><div style="font-size:0.78rem;font-weight:700;">${p2.name}</div><div style="font-size:0.74rem;color:var(--cyan);font-weight:800;">${p2.refCount || 0}</div><div class="podium-block" style="height:64px;">2</div></div>`
+                        : `<div></div>`;
+                    podiumHtml += `<div><div class="podium-avatar" style="background:#9333ea;width:60px;height:60px;border:2px solid var(--gold);">${p1.photo ? `<img src="${p1.photo}">` : p1.name.charAt(0)}</div><div style="font-size:0.82rem;font-weight:800;">${p1.name}</div><div style="font-size:0.8rem;color:var(--gold);font-weight:900;">${p1.refCount || 0}</div><div class="podium-block" style="height:86px;">1</div></div>`;
+                    podiumHtml += p3
+                        ? `<div><div class="podium-avatar" style="background:#6366f1;">${p3.photo ? `<img src="${p3.photo}">` : p3.name.charAt(0)}</div><div style="font-size:0.78rem;font-weight:700;">${p3.name}</div><div style="font-size:0.74rem;color:var(--cyan);font-weight:800;">${p3.refCount || 0}</div><div class="podium-block" style="height:50px;">3</div></div>`
+                        : `<div></div>`;
+                    podiumHtml += `</div>`;
+                }
+
+                const listHtml = rest.length > 0
+                    ? `<div class="dark-card">${rest.map((uItem, idx) => `
+                        <div class="rank-row">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <span style="width:18px;color:var(--text-muted);font-weight:700;">${idx + 4}</span>
+                                <div class="ch-avatar" style="width:32px;height:32px;font-size:0.78rem;">${uItem.photo ? `<img src="${uItem.photo}">` : uItem.name.charAt(0)}</div>
+                                <div><b>${uItem.name}</b><br><small style="color:var(--text-muted);font-size:0.7rem;">${uItem.username || ""}</small></div>
+                            </div>
+                            <b>${uItem.refCount || 0}</b>
+                        </div>
+                    `).join("")}</div>`
+                    : "";
+
+                document.getElementById("real-leaderboard-box").innerHTML = podiumHtml + listHtml;
+            }
         }
 
         function completeTask(id, url, reward) {
-            if (tg && tg.openTelegramLink) {
-                try { tg.openTelegramLink(url); } catch (e) { window.open(url, "_blank"); }
-            } else {
-                window.open(url, "_blank");
-            }
+            openChannelLink(url);
             if (!userState.doneTaskIds.includes(id)) {
                 userState.doneTaskIds.push(id);
                 userState.balanceEtb += parseFloat(reward || 0);
                 saveUser();
-                showToast(`🎉 +${reward} ETB added to Balance!`);
+                showToast(`+${reward} ETB added`);
             }
         }
 
         function copyRefLink() {
             const link = document.getElementById("user-ref-link").innerText;
             navigator.clipboard?.writeText(link);
-            showToast("📋 Referral link copied!");
+            showToast("Link copied");
         }
 
         function shareRefLink() {
             const link = document.getElementById("user-ref-link").innerText;
-            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join NEXBIRR MINI APP and earn ETB!")}`;
-            if (tg && tg.openTelegramLink) {
-                try { tg.openTelegramLink(shareUrl); } catch (e) { window.open(shareUrl, "_blank"); }
-            } else {
-                window.open(shareUrl, "_blank");
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join Xing Mini App and earn ETB!")}`;
+            openChannelLink(shareUrl);
+        }
+
+        function shareToStory() {
+            const link = document.getElementById("user-ref-link").innerText;
+            if (tg && tg.shareToStory) {
+                try {
+                    tg.shareToStory(link, { text: `Join Xing Mini App (+${appConfig.perRefEtb} ETB per invite)` });
+                    return;
+                } catch (e) {}
             }
+            shareRefLink();
         }
 
         async function submitWithdraw() {
@@ -1233,13 +1393,13 @@
             const account = document.getElementById("wd-account").value.trim();
             const amount = parseFloat(document.getElementById("wd-amount").value);
 
-            if (!account) { showToast("⚠️ Enter your Telebirr or CBE account."); return; }
+            if (!account) { showToast("Enter account details"); return; }
             if (isNaN(amount) || amount < appConfig.minWithdrawEtb) {
-                showToast(`⚠️ Minimum withdraw is ${appConfig.minWithdrawEtb} ETB!`);
+                showToast(`Minimum withdraw is ${appConfig.minWithdrawEtb} ETB`);
                 return;
             }
             if (userState.balanceEtb < amount) {
-                showToast("⚠️ Insufficient ETB balance!");
+                showToast("Insufficient balance");
                 return;
             }
 
@@ -1251,14 +1411,14 @@
                 date: new Date().toLocaleString()
             });
             saveUser();
-            showToast("✅ Withdraw request sent!");
+            showToast("Withdraw submitted");
 
             const msg =
-                `<b>💸 NEXBIRR WITHDRAW REQUEST</b>\n\n` +
-                `<b>👤 User:</b> ${userFirstName} (${userUsername}) • <code>${uid}</code>\n` +
-                `<b>🏦 Method:</b> ${method}\n` +
-                `<b>📋 Account:</b> <code>${account}</code>\n` +
-                `<b>💰 Amount:</b> <b>${amount.toFixed(2)} ETB</b>`;
+                `<b>XING MINI APP WITHDRAW</b>\n\n` +
+                `<b>User:</b> ${userFirstName} (${userUsername}) • <code>${uid}</code>\n` +
+                `<b>Method:</b> ${method}\n` +
+                `<b>Account:</b> <code>${account}</code>\n` +
+                `<b>Amount:</b> <b>${amount.toFixed(2)} ETB</b>`;
 
             try {
                 await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -1281,13 +1441,22 @@
             document.getElementById("nav-" + name).classList.add("active");
         }
 
-        /* ADMIN PANEL FUNCTIONS */
+        /* ADMIN PANEL */
         function openAdmin() {
             if (String(uid) !== ADMIN_ID) return;
+            const registry = JSON.parse(localStorage.getItem("xing_registered_users") || "{}");
+            const usersCnt = Object.keys(registry).length;
+
             document.getElementById("adm-stats-line").innerText =
-                `Per Ref: ${appConfig.perRefEtb} ETB | Min WD: ${appConfig.minWithdrawEtb} ETB | Channels: ${appConfig.gateChannels.length}`;
+                `Users: ${usersCnt} | Per Ref: ${appConfig.perRefEtb} ETB | Multi: ${appConfig.multiAccountOn ? "ON" : "OFF"}`;
+
+            const swBtn = document.getElementById("adm-multi-sw");
+            swBtn.innerText = appConfig.multiAccountOn ? "ON" : "OFF";
+            swBtn.className = "sw-btn " + (appConfig.multiAccountOn ? "sw-on" : "sw-off");
+
             document.getElementById("adm-per-ref").value = appConfig.perRefEtb;
             document.getElementById("adm-min-wd").value = appConfig.minWithdrawEtb;
+            document.getElementById("adm-bcast-msg").value = appConfig.broadcastNotice || "";
 
             document.getElementById("adm-channels-manage").innerHTML = appConfig.gateChannels.map(c => `
                 <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:0.78rem;">
@@ -1303,14 +1472,17 @@
                 </div>
             `).join("");
 
-            document.getElementById("adm-wd-logs").innerHTML = userState.withdrawals.length > 0
-                ? userState.withdrawals.map(w => `<div>• ${w.method} | <code>${w.account}</code> | <b>${w.amount} ETB</b></div>`).join("")
-                : "No requests yet.";
-
             document.getElementById("admin-overlay").style.display = "flex";
         }
 
         function closeAdmin() { document.getElementById("admin-overlay").style.display = "none"; }
+
+        function adminToggleMulti() {
+            appConfig.multiAccountOn = !appConfig.multiAccountOn;
+            saveConfig();
+            openAdmin();
+            renderAll();
+        }
 
         function adminSaveSettings() {
             const r = parseFloat(document.getElementById("adm-per-ref").value);
@@ -1320,26 +1492,27 @@
             saveConfig();
             renderAll();
             openAdmin();
-            showToast("✅ Settings saved!");
+            showToast("Settings saved");
         }
 
-        function adminAddChannel() {
-            const name = document.getElementById("adm-ch-name").value.trim();
-            let handle = document.getElementById("adm-ch-handle").value.trim();
-            if (!name || !handle) { showToast("⚠️ Enter channel name and @username."); return; }
-            if (!handle.startsWith("@")) handle = "@" + handle;
+        async function adminAddChannel() {
+            let raw = document.getElementById("adm-ch-handle").value.trim();
+            if (!raw) { showToast("Enter channel @username"); return; }
+            if (!raw.startsWith("@")) raw = "@" + raw;
+            const cleanSlug = raw.replace("@", "").toLowerCase();
+            const info = await fetchChannelProfile(raw);
             appConfig.gateChannels.push({
-                id: "ch_" + Date.now(),
-                name,
-                handle,
-                url: "https://t.me/" + handle.replace("@", "")
+                id: "ch_" + cleanSlug + "_" + Date.now(),
+                name: info.title || raw.replace("@", ""),
+                handle: raw,
+                url: "https://t.me/" + raw.replace("@", ""),
+                photo: info.photoUrl || ""
             });
-            document.getElementById("adm-ch-name").value = "";
             document.getElementById("adm-ch-handle").value = "";
             saveConfig();
             renderAll();
             openAdmin();
-            showToast("✅ Channel added!");
+            showToast(`Added ${raw}`);
         }
 
         function adminDeleteChannel(id) {
@@ -1349,18 +1522,46 @@
             openAdmin();
         }
 
+        async function adminSendBroadcast() {
+            const txt = document.getElementById("adm-bcast-msg").value.trim();
+            if (!txt) { showToast("Enter broadcast message"); return; }
+            appConfig.broadcastNotice = txt;
+            saveConfig();
+
+            const registry = JSON.parse(localStorage.getItem("xing_registered_users") || "{}");
+            const userIds = Object.keys(registry);
+            let sent = 0;
+
+            for (const targetUid of userIds) {
+                try {
+                    const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            chat_id: targetUid,
+                            text: `<b>📢 Xing Mini App Announcement</b>\n\n${txt}`,
+                            parse_mode: "HTML"
+                        })
+                    });
+                    const j = await r.json();
+                    if (j && j.ok) sent++;
+                } catch (e) {}
+            }
+            showToast(`Broadcast sent to ${sent} users`);
+        }
+
         function adminAddTask() {
             const title = document.getElementById("adm-task-title").value.trim();
             const url = document.getElementById("adm-task-url").value.trim();
             const reward = parseFloat(document.getElementById("adm-task-reward").value || "1.5");
-            if (!title || !url) { showToast("⚠️ Enter task title and URL."); return; }
+            if (!title || !url) { showToast("Enter task title and URL"); return; }
             appConfig.tasks.push({ id: "tk_" + Date.now(), title, sub: "Telegram", url, reward });
             document.getElementById("adm-task-title").value = "";
             document.getElementById("adm-task-url").value = "";
             saveConfig();
             renderAll();
             openAdmin();
-            showToast("✅ Task added!");
+            showToast("Task added");
         }
 
         function adminDeleteTask(id) {
@@ -1370,20 +1571,17 @@
             openAdmin();
         }
 
-        function adminCreditUser() {
-            const tId = document.getElementById("adm-target-uid").value.trim();
-            const addAmt = parseFloat(document.getElementById("adm-add-etb").value);
-            if (!tId || isNaN(addAmt)) return;
-            const cur = parseFloat(localStorage.getItem("nb_bal_" + tId) || "0");
-            localStorage.setItem("nb_bal_" + tId, String(cur + addAmt));
-            if (tId === uid) userState.balanceEtb = cur + addAmt;
-            saveUser();
-            showToast(`✅ +${addAmt} ETB added to ${tId}`);
-        }
-
-        window.addEventListener("load", () => {
-            checkReferralParam();
+        window.addEventListener("load", async () => {
+            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+                const sp = String(tg.initDataUnsafe.start_param).replace("ref_", "").trim();
+                if (sp && sp !== uid && !localStorage.getItem("xing_pending_ref_" + uid)) {
+                    localStorage.setItem("xing_pending_ref_" + uid, sp);
+                }
+            }
+            syncRegisteredUser();
             renderAll();
+            await hydrateChannelProfiles();
+            await checkUnjoinStatusOnOpen();
         });
     </script>
 </body>
